@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "json-repair-lite"
-version = "1.1.0"
+version = "1.1.1"
 description = "Repair broken or incomplete JSON, including output from language models. Local CLI, plus an optional MCP server. No API key."
 readme = "README.md"
 license = "MIT"
@@ -14,7 +14,7 @@ requires-python = ">=3.10"
 dependencies = [
   "json-repair>=0.64.9,<1",
 ]
-keywords = ["json", "json-repair", "jsonl", "llm", "cli", "mcp", "mcp-server", "data-cleaning"]
+keywords = ["json", "json-repair", "repair-json", "broken-json", "json-fixer", "jsonl", "llm", "cli", "mcp", "mcp-server", "data-cleaning"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Environment :: Console",
@@ -27,7 +27,9 @@ classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Text Processing",
+  "Topic :: File Formats :: JSON",
   "Topic :: Utilities",
 ]
 
@@ -41,6 +43,7 @@ Source = "https://github.com/tidybytetools/json-repair-lite"
 Issues = "https://github.com/tidybytetools/json-repair-lite/issues"
 Changelog = "https://github.com/tidybytetools/json-repair-lite/blob/main/CHANGELOG.md"
 Apify = "https://apify.com/tidybytetools/json-repair"
+"Free web tool" = "https://tidybytetools.com/tools/json-repair-lite/"
 
 [project.scripts]
 json-repair-lite = "json_repair_lite:main"

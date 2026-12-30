@@ -7,7 +7,7 @@
   </a>
 </p>
 
-# json-repair-lite
+# json-repair-lite: repair broken or cut-off JSON from LLMs
 
 <!-- tbt-top-cta -->
 [![Run it hosted, no install](https://img.shields.io/badge/Run%20it%20hosted-no%20install-0b7285?style=for-the-badge)](https://apify.com/tidybytetools/json-repair?ref=readme_top_button)
@@ -22,6 +22,7 @@
 [![Version](https://img.shields.io/github/v/release/tidybytetools/json-repair-lite?label=version)](https://github.com/tidybytetools/json-repair-lite/releases)
 [![Apify](https://apify.com/actor-badge?actor=tidybytetools/json-repair)](https://apify.com/tidybytetools/json-repair?ref=readme)
 [![PyPI](https://img.shields.io/pypi/v/json-repair-lite)](https://pypi.org/project/json-repair-lite/)
+[![Downloads](https://img.shields.io/pypi/dm/json-repair-lite)](https://pypi.org/project/json-repair-lite/)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tidybytetools/json-repair-lite/badge)](https://scorecard.dev/viewer/?uri=github.com/tidybytetools/json-repair-lite)
 [![Glama](https://glama.ai/mcp/servers/tidybytetools/json-repair-lite/badges/score.svg)](https://glama.ai/mcp/servers/tidybytetools/json-repair-lite)
 
@@ -39,6 +40,15 @@ Need it in the cloud with no install? The pay-per-use version is on [Apify](http
 - The text is not close to JSON at all. It will exit with an error instead of guessing.
 
 **Alternative to:** json_repair (library, Python), jsonrepair (library, JavaScript). This one is a ready command and MCP server around the same job, with JSON Lines support.
+
+## Quickstart (about 10 seconds)
+
+```bash
+pip install json-repair-lite
+printf "{name: 'Ada', ok: true, trailing: 'comma',}" | json-repair-lite
+```
+
+The output of a real run is in the example below.
 
 ## Example
 
@@ -145,6 +155,19 @@ When you run it in a terminal it prints one short line about the Apify version t
 - **Local files only.** This free tool does not fetch file links from the internet. The Apify version does.
 - **5 MB cap in the MCP file tool.** The command line will read a larger local file, but very large jobs are a better fit for Apify.
 
+## How it compares to other tools
+
+| | json-repair-lite | [json_repair](https://github.com/mangiucugna/json_repair) | [Instructor](https://github.com/567-labs/instructor) |
+|---|---|---|---|
+| Main job | Repair broken or cut-off JSON you already have, from the command line or an AI app | Repair malformed JSON, from Python code or its own command line | Ask an LLM for data that matches a Pydantic model, and ask again if validation fails |
+| Uses the json_repair library | yes, it does the repair work | it is that library | no |
+| Works without calling a model or using an API key | yes | yes | no, it calls a model |
+| Ready command line, no code to write | yes | yes | no, it is a library |
+| Built-in MCP server for AI apps | yes, optional extra | not part of the library | not part of the library |
+| Schema-guided repair or validation | no | yes, beta, with a JSON Schema or Pydantic model | validates against a Pydantic model |
+
+If you want to call a repair function inside your own Python code, or repair against a schema, use json_repair directly. If the model can be asked again, Instructor can get schema-valid output from the model itself. json-repair-lite is for fixing JSON text you already have, with one command.
+
 ## Lite vs Apify
 
 | | lite (free, this repo) | [Apify cloud version](https://apify.com/tidybytetools/json-repair?ref=readme) |
@@ -205,6 +228,12 @@ python3 -m unittest discover tests
 ```
 
 The MCP tests are skipped if `mcp` is not installed.
+
+## Use it hosted / no install
+
+- **Free web tool, no install:** [Free JSON repair tool in your browser](https://tidybytetools.com/tools/json-repair-lite/). It runs in your browser.
+- **Hosted API on Apify, no install:** [JSON Repair on Apify](https://apify.com/tidybytetools/json-repair?ref=readme). Fix broken or cut-off JSON from LLMs in the cloud, with no install.
+- **Local and free:** this package, on your own computer.
 
 ## FAQ
 

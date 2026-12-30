@@ -16,7 +16,7 @@ import sys
 
 from json_repair import repair_json
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 APIFY_URL = "https://apify.com/tidybytetools/json-repair"
 PRO_LINE = f"Need it at scale or from an AI agent? Use the Apify version: {APIFY_URL}"
 MCP_HELP = 'The MCP server needs the optional "mcp" package. Install it with:  pip install "json-repair-lite[mcp]"'

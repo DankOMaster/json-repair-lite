@@ -2,6 +2,11 @@
 
 What changed in json-repair-lite, newest first.
 
+## 1.1.1 - 2026-12-29
+
+- README: search-phrase title, PyPI downloads badge, a 10-second quickstart and a "Use it hosted / no install" section linking the free web tool and the hosted Apify version. Links to images and translations are absolute, so the PyPI page shows them.
+- PyPI metadata: added project URLs for the free web tool and the Apify version, more keywords, and Python 3.14 and topic classifiers. No code changes.
+
 ## 1.1.0 - 2026-12-15
 
 - **No more lost records.** Text with several JSON values (JSON Lines, one per line, or values stuck together) used to come back as only the last one. Now every value is found and repaired on its own. If values have other text between them, you get one value plus a clear `warning`. `repair_one` raises an error instead of quietly dropping values. `--json-lines` still works.
